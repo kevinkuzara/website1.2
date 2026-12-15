@@ -1,0 +1,31 @@
+[
+ {
+  "shape": "stage-then-argument",
+  "theme": "sticker",
+  "axes": "light/display-heavy/chromatic-magenta",
+  "hero": "stage",
+  "nav": "slab",
+  "footer": "mast",
+  "imagery": "none",
+  "photos": [],
+  "entry": "none",
+  "fingerprint": "vtc2-sticker-pillars",
+  "sections": [
+   "hero",
+   "statement",
+   "rows",
+   "switcher",
+   "steps",
+   "split",
+   "close",
+   "footer"
+  ],
+  "signature": "V, T and C² as die-cut pillar fills",
+  "waived": [
+   "72"
+  ],
+  "prompt": "Refactor vtcsquared.com: energetic, fun, current",
+  "date": "2026-12-15",
+  "mode": "build"
+ }
+]
