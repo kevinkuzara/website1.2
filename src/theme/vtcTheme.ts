@@ -2,7 +2,7 @@ import { defineTheme } from '@astryxdesign/core/theme'
 import { themes } from '../astryx-themes'
 
 /**
- * VTC² theme: Hallmark's "Sticker" material on top of Astryx neutral.
+ * VTC² theme: Hallmark's "Sticker" palette, toned down (flat, square-edged, a grotesk display face), on Astryx neutral.
  * Every colour on the site comes from here.
  */
 const paper = 'oklch(95.7% 0.013 82)'
@@ -27,7 +27,7 @@ export const vtcTheme = defineTheme({
   typography: {
     scale: { base: 17, ratio: 1.25 },
     body: { family: 'Sofia Sans', fallbacks: 'ui-sans-serif, system-ui, sans-serif' },
-    heading: { family: 'Bowlby One SC', fallbacks: '"Arial Black", sans-serif', weight: '400' },
+    heading: { family: 'Archivo Variable', fallbacks: 'Archivo, "Arial Black", sans-serif', weight: '800' },
   },
   tokens: {
     '--color-background-body': both(paper),
@@ -53,21 +53,21 @@ export const vtcTheme = defineTheme({
     '--vtc-pink': pink,
     '--vtc-pink-deep': pinkDeep,
     '--vtc-lime': lime,
-    '--vtc-shadow-card': `5px 6px 0 ${ink}`,
+    '--vtc-shadow-card': `6px 6px 0 ${ink}`,
     '--vtc-shadow-press': `1px 1px 0 ${ink}`,
   },
   components: {
     button: {
       base: {
-        borderRadius: '999px',
+        borderRadius: '10px',
         fontWeight: '700',
         ':focus-visible': { outline: `3px solid ${ink}`, outlineOffset: '4px' },
-        ':active': { transform: 'translate(3px, 4px)' },
+        ':active': { transform: 'translate(2px, 2px)' },
       },
       'variant:primary': {
         backgroundColor: pink,
         color: white,
-        boxShadow: `0 0 0 5px ${white}, 5px 6px 0 ${ink}`,
+        boxShadow: `inset 0 0 0 2px ${ink}, 4px 4px 0 ${ink}`,
         ':hover': { backgroundColor: pinkDeep },
       },
       'size:md': { height: '44px', paddingInline: '20px' },
@@ -80,10 +80,10 @@ export const vtcTheme = defineTheme({
       },
     },
     'segmented-control': {
-      base: { backgroundColor: 'transparent', boxShadow: `inset 0 0 0 2px ${ink}`, borderRadius: '999px', padding: '4px' },
+      base: { backgroundColor: 'transparent', boxShadow: `inset 0 0 0 2px ${ink}`, borderRadius: '12px', padding: '4px' },
     },
     'segmented-control-item': {
-      base: { borderRadius: '999px', fontWeight: '700', color: ink, minHeight: '44px', paddingInline: '18px' },
+      base: { borderRadius: '8px', fontWeight: '700', color: ink, minHeight: '44px', paddingInline: '18px' },
       selected: { backgroundColor: ink, color: paper },
     },
   },

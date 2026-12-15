@@ -13,7 +13,7 @@
     "@astryxdesign/cli": "^0.7.25",
     "@astryxdesign/core": "^0.7.25",
     "@astryxdesign/theme-neutral": "^0.7.25",
-    "@fontsource/bowlby-one-sc": "^5.3.1",
+    "@fontsource-variable/archivo": "^5.3.1",
     "@fontsource/sofia-sans": "^5.3.1",
     "@stylexjs/stylex": "^0.19.2",
     "react": "^19.3.1",

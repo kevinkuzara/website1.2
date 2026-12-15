@@ -1,7 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Theme } from '@astryxdesign/core/theme'
-import '@fontsource/bowlby-one-sc/400.css'
+import '@fontsource-variable/archivo/wdth.css'
 import '@fontsource/sofia-sans/400.css'
 import '@fontsource/sofia-sans/600.css'
 import '@fontsource/sofia-sans/700.css'
