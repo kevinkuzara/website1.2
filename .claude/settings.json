@@ -2,9 +2,13 @@
   "extraKnownMarketplaces": {
     "astryx": {
       "source": { "source": "github", "repo": "meta/astryx" }
+    },
+    "21st": {
+      "source": { "source": "github", "repo": "21st-dev/claude-code-plugin" }
     }
   },
   "enabledPlugins": {
-    "astryx@astryx": true
+    "astryx@astryx": true,
+    "21st@21st": true
   }
 }

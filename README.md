@@ -4,6 +4,8 @@ A React website set up with two design tools for Claude Code:
 
 - **Astryx**: Meta's open-source design system (React components and themes). See https://astryx.atmeta.com
 - **Hallmark**: a design skill that stops Claude from making generic, "AI-looking" pages. See https://www.usehallmark.com
+- **Hairline**: two skills for animated line drawings that follow the mouse. See https://hairline.lucasmarkes.com/skills
+- **21st.dev**: a library of ready-made React components that Claude can search and add. See https://21st.dev
 
 Everything is already configured in this repo. Claude Code picks it up automatically when you open this folder.
 
@@ -15,7 +17,8 @@ Everything is already configured in this repo. Claude Code picks it up automatic
 | `src/astryx-themes.ts` | The Astryx theme (currently "neutral") |
 | `.claude/CLAUDE.md` | Instructions that teach Claude how to use Astryx |
 | `.claude/skills/hallmark/` | The Hallmark design skill |
-| `.claude/settings.json` | Turns on the Astryx plugin for Claude Code |
+| `.claude/skills/hairline-create/`, `hairline-adopt/` | The Hairline skills (`/hairline-create <idea>`, `/hairline-adopt <file.svg>`) |
+| `.claude/settings.json` | Turns on the Astryx and 21st.dev plugins for Claude Code |
 | `.mcp.json` | Connects Claude Code to the Astryx MCP server |
 
 ## First-time setup on your computer
@@ -38,7 +41,8 @@ You only do this once.
 
 1. Open a terminal and go to the project with `cd website1.2`.
 2. Start Claude: `claude`
-   - The first time, Claude Code asks whether to trust this folder, use the Astryx MCP server, and install the Astryx plugin. Say **yes** to each.
+   - The first time, Claude Code asks whether to trust this folder, use the Astryx MCP server, and install the Astryx and 21st plugins. Say **yes** to each.
+   - **21st.dev needs a free account.** Sign up at https://21st.dev, then create an API key at https://21st.dev/settings/api-keys. The 21st plugin asks for it the first time you use it. A free account can pull the code for 2 components a day. Searching is unlimited.
 3. Ask for what you want, for example: *"Build me a homepage for my business using Astryx components."*
 4. To see the site, open a **second** terminal in the same folder and run `npm run dev`. Then open the link it prints (usually http://localhost:5173).
 5. Save your work to GitHub:
@@ -48,6 +52,12 @@ You only do this once.
    git push
    ```
    You can also just ask Claude: *"commit and push my changes"*.
+
+## Things to try
+
+- *"Build a pricing page."* Hallmark and Astryx handle this.
+- `/hairline-create a coffee cup whose steam follows the mouse` makes an animated line drawing.
+- *"Find a testimonial carousel on 21st.dev and add it."* Note that 21st.dev components use Tailwind, which this project doesn't have yet. The first time, Claude may need to set up Tailwind, or you can ask it to rebuild the component with Astryx instead.
 
 ## Changing the look
 
