@@ -1,6 +1,33 @@
 [
  {
   "shape": "stage-then-argument",
+  "theme": "console",
+  "axes": "dark/grotesk-sans/chromatic-amber",
+  "hero": "stage",
+  "nav": "dense bar",
+  "footer": "mast",
+  "imagery": "the product built",
+  "photos": [],
+  "entry": "none",
+  "fingerprint": "vtc2-console-board",
+  "sections": [
+   "hero",
+   "diff",
+   "panels",
+   "switcher",
+   "trail",
+   "split",
+   "close",
+   "footer"
+  ],
+  "signature": "VTC² stages as an engagement board",
+  "waived": [],
+  "prompt": "Too loud; reflect agile technologies in 2026",
+  "date": "2026-12-15",
+  "mode": "build"
+ },
+ {
+  "shape": "stage-then-argument",
   "theme": "sticker",
   "axes": "light/display-heavy/chromatic-magenta",
   "hero": "stage",

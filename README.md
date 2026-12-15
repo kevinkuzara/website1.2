@@ -61,9 +61,4 @@ You only do this once.
 
 ## Changing the look
 
-List the available Astryx themes, then switch to one (for example, `matcha`):
-```
-npx astryx theme list
-npm install @astryxdesign/theme-matcha
-npx astryx theme add matcha
-```
+All colours and fonts live in one file: `src/theme/vtcTheme.ts` (an Astryx theme built on Hallmark's "Console" style). Amber marks people and the main button; cool blue marks the tooling. Page layout is in `src/site.css`, and all the words on the page are in `src/content.ts`.

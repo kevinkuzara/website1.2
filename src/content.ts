@@ -25,6 +25,38 @@ export const pillars = [
   { letter: 'C²', name: 'Communication and collaboration', tone: 'ink' },
 ] as const
 
+// The hero board: VTC²'s own four stages, with work items taken from how they describe each stage.
+// It is an example engagement, not a client: no names of clients, no metrics.
+export const board = [
+  {
+    stage: 'Discovery',
+    cards: [{ id: 'VTC-01', title: 'Map goals and roadblocks', who: 'Chip' }],
+  },
+  {
+    stage: 'Visibility',
+    cards: [
+      { id: 'VTC-02', title: 'Trace how work really flows', who: 'Kevin' },
+      { id: 'VTC-03', title: 'Surface hidden dependencies', who: 'Blake', now: true },
+    ],
+  },
+  {
+    stage: 'Execution',
+    cards: [{ id: 'VTC-04', title: 'Coach the delivery team in the sprint', who: 'Blake' }],
+  },
+  {
+    stage: 'Sustainability',
+    cards: [{ id: 'VTC-05', title: 'Set up feedback loops that outlast us', who: 'Chip' }],
+  },
+]
+
+// "Looks like" against "actually is", from the services page.
+export const looksLike = ['Fast standups', 'All-green status reports', 'A lean org chart']
+export const actuallyIs = [
+  'Heroics standing in for process',
+  'One absence stalls the system',
+  'Fragile, not efficient',
+]
+
 export const capabilities = [
   {
     title: 'Agile & product operations',

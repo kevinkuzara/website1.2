@@ -7,13 +7,15 @@ import { SegmentedControl, SegmentedControlItem } from '@astryxdesign/core/Segme
 import { Text } from '@astryxdesign/core/Text'
 import { VStack } from '@astryxdesign/core/VStack'
 import {
+  actuallyIs,
   arc,
+  board,
   bookHref,
   capabilities,
   contact,
   figures,
+  looksLike,
   nav,
-  pillars,
   stages,
   team,
 } from './content'
@@ -42,7 +44,7 @@ function SiteNav() {
         <Link href="#top" className="wordmark" color="inherit" label="VTC² home">
           <Squared base="VTC" />
         </Link>
-        <HStack as="nav" className="nav__links" gap={4} aria-label="Main">
+        <HStack as="nav" className="nav__links" gap={6} aria-label="Main">
           {nav.map((item) => (
             <Link key={item.href} href={item.href} color="inherit">
               {item.label}
@@ -52,6 +54,57 @@ function SiteNav() {
         <Button variant="primary" label="Book a meet & greet" href={bookHref} />
       </HStack>
     </HStack>
+  )
+}
+
+function Board() {
+  return (
+    <VStack className="board" gap={0} aria-label="An example engagement board" data-slot="hero" data-kind="product" data-alt="A real VTC² engagement board, once one can be shown">
+      <HStack className="board__head" gap={3} vAlign="center">
+        <Text color="inherit" className="board__title">
+          Engagement board
+        </Text>
+        <Text color="inherit" className="chip chip--cool">
+          Example
+        </Text>
+      </HStack>
+      <VStack as="ul" className="board__cols" gap={0}>
+        {board.map((col) => (
+          <VStack as="li" key={col.stage} className="col" gap={3}>
+            <HStack className="col__head" gap={2} vAlign="center">
+              <Text color="inherit" className="col__name">
+                {col.stage}
+              </Text>
+              <Text color="inherit" className="measured col__count">
+                {col.cards.length}
+              </Text>
+            </HStack>
+            <VStack as="ul" gap={3}>
+              {col.cards.map((card) => (
+                <VStack as="li" key={card.id} className={`card${'now' in card ? ' card--now' : ''}`} gap={3}>
+                  <Text color="inherit" className="measured card__id">
+                    {card.id}
+                  </Text>
+                  <Text as="p" color="inherit" className="card__title">
+                    {card.title}
+                  </Text>
+                  <HStack gap={2} wrap="wrap">
+                    <Text color="inherit" className="chip chip--amber">
+                      {card.who}
+                    </Text>
+                    {'now' in card && (
+                      <Text color="inherit" className="chip chip--now">
+                        In progress
+                      </Text>
+                    )}
+                  </HStack>
+                </VStack>
+              ))}
+            </VStack>
+          </VStack>
+        ))}
+      </VStack>
+    </VStack>
   )
 }
 
@@ -66,35 +119,58 @@ function Hero() {
           <Text as="p" type="large" color="inherit" className="lead">
             Agile and leadership coaching for teams who want clarity, not theatre.
           </Text>
-          <HStack gap={4} wrap="wrap" className="actions">
+          <HStack gap={3} wrap="wrap" className="actions">
             <Button variant="primary" size="lg" label="Book a meet & greet" href={bookHref} />
             <Button variant="secondary" size="lg" label="See what we do" href="#capabilities" />
           </HStack>
         </VStack>
-        <VStack as="ul" className="pillars" gap={0} aria-label="What VTC² stands for">
-          {pillars.map((p, i) => (
-            <VStack as="li" key={p.letter} className={`tile tile--${p.tone} tile--${i}`} gap={2}>
-              <Text color="inherit" className="tile__letter" aria-hidden="true">
-                {p.letter === 'C²' ? <Squared base="C" /> : p.letter}
-              </Text>
-              <Text color="inherit" className="tile__name">{p.name}</Text>
-            </VStack>
-          ))}
-          <Text color="inherit" className="tag tag--tagline">Where vision meets value</Text>
-        </VStack>
+        <Board />
       </Container>
+    </VStack>
+  )
+}
+
+function DiffSide({ label, lines, sign }: { label: string; lines: string[]; sign: '−' | '+' }) {
+  return (
+    <VStack className="diff__side" gap={0}>
+      <Text color="inherit" className="diff__label">
+        {label}
+      </Text>
+      <VStack as="ul" gap={0}>
+        {lines.map((line) => (
+          <HStack
+            as="li"
+            key={line}
+            className={`diff__row ${sign === '+' ? 'diff__row--plus' : 'diff__row--minus'}`}
+            gap={3}
+          >
+            <Text color="inherit" className="measured diff__sign" aria-hidden="true">
+              {sign}
+            </Text>
+            <Text color="inherit">{line}</Text>
+          </HStack>
+        ))}
+      </VStack>
     </VStack>
   )
 }
 
 function Problem() {
   return (
-    <VStack as="section" className="band band--ink" gap={0}>
-      <Container className="statement">
-        <Heading color="inherit" level={2} className="statement__head">
-          All-green reports can hide a team running on heroics.
-        </Heading>
-        <Text color="inherit" className="tag tag--lime statement__tag">One absence can stall the whole system</Text>
+    <VStack as="section" className="band band--deep" gap={0}>
+      <Container>
+        <VStack className="head-split" gap={0}>
+          <Heading color="inherit" level={2}>
+            Green on the dashboard. Fragile underneath.
+          </Heading>
+          <Text as="p" type="large" color="inherit" className="lead">
+            A busy sprint board can hide a team running on heroics.
+          </Text>
+        </VStack>
+        <HStack className="diff" gap={0}>
+          <DiffSide label="What the dashboard says" lines={looksLike} sign="−" />
+          <DiffSide label="What is actually happening" lines={actuallyIs} sign="+" />
+        </HStack>
       </Container>
     </VStack>
   )
@@ -105,17 +181,23 @@ function Capabilities() {
     <VStack as="section" id="capabilities" className="section" gap={0}>
       <Container>
         <VStack className="head-split" gap={0}>
-          <Heading color="inherit" level={2}>Six ways we help</Heading>
+          <Heading color="inherit" level={2}>
+            Six ways we help
+          </Heading>
           <Text as="p" type="large" color="inherit" className="lead">
             Sprint board to boardroom, across federal, healthcare and regulated work.
           </Text>
         </VStack>
-        <VStack as="ul" className="rows" gap={0}>
+        <VStack as="ul" className="panels" gap={0}>
           {capabilities.map((c) => (
-            <HStack as="li" key={c.title} className="row" gap={0}>
-              <Heading color="inherit" level={3}>{c.title}</Heading>
-              <Text as="p" color="inherit">{c.line}</Text>
-            </HStack>
+            <VStack as="li" key={c.title} className="panel" gap={3}>
+              <Heading color="inherit" level={3}>
+                {c.title}
+              </Heading>
+              <Text as="p" color="inherit">
+                {c.line}
+              </Text>
+            </VStack>
           ))}
         </VStack>
       </Container>
@@ -131,11 +213,13 @@ function Process() {
     <VStack as="section" id="process" className="section section--tight" gap={0}>
       <Container className="process">
         <VStack className="process__text" gap={5}>
-          <Heading color="inherit" level={2}>How an engagement runs</Heading>
+          <Heading color="inherit" level={2}>
+            How an engagement runs
+          </Heading>
           <Text as="p" type="large" color="inherit" className="lead">
             Four stages, start to finish.
           </Text>
-          <VStack as="ol" className="stage-list" gap={4}>
+          <VStack as="ol" className="stage-list" gap={0}>
             {stages.map((s, i) => (
               <VStack as="li" key={s.id} className="stage-list__item" gap={1}>
                 <Heading color="inherit" level={3}>
@@ -147,22 +231,29 @@ function Process() {
               </VStack>
             ))}
           </VStack>
-          <SegmentedControl label="Engagement stage" value={active} onChange={setActive} size="lg">
+          <SegmentedControl label="Engagement stage" value={active} onChange={setActive}>
             {stages.map((s) => (
               <SegmentedControlItem key={s.id} value={s.id} label={s.name} />
             ))}
           </SegmentedControl>
         </VStack>
-        <VStack className="stage-card" gap={4} aria-live="polite" key={stage.id}>
-          <Text color="inherit" className="stage-card__num" aria-hidden="true">
-            {index + 1}
+        <VStack className="stage-card" gap={4} aria-live="polite">
+          <Text color="inherit" className="stage-card__step">
+            Stage {index + 1} of {stages.length}
           </Text>
           <Heading color="inherit" level={3} className="stage-card__name">
             {stage.name}
           </Heading>
-          <Text as="p" type="large" color="inherit">
+          <Text as="p" type="large" color="inherit" className="stage-card__line">
             {stage.line}
           </Text>
+          <HStack as="ol" className="track" gap={2} aria-hidden="true">
+            {stages.map((s, i) => (
+              <HStack as="li" key={s.id} className={`track__seg${i <= index ? ' track__seg--done' : ''}`} gap={0}>
+                {null}
+              </HStack>
+            ))}
+          </HStack>
         </VStack>
       </Container>
     </VStack>
@@ -171,22 +262,28 @@ function Process() {
 
 function Arc() {
   return (
-    <VStack as="section" id="arc" className="band band--paper" gap={0}>
-      <Container>
-        <VStack className="head-block" gap={4}>
-          <Heading color="inherit" level={2}>Manager to leader, in three phases</Heading>
+    <VStack as="section" id="arc" className="section" gap={0}>
+      <Container className="arc">
+        <VStack className="arc__text" gap={4}>
+          <Heading color="inherit" level={2}>
+            Manager to leader, in three phases
+          </Heading>
           <Text as="p" type="large" color="inherit" className="lead">
             Our flagship arc. Not a shortcut course that ends in burnout.
           </Text>
         </VStack>
-        <VStack as="ol" className="steps" gap={0}>
+        <VStack as="ol" className="trail" gap={0}>
           {arc.map((s, i) => (
-            <VStack as="li" key={s.name} className={`step step--${i}`} gap={3}>
-              <Text color="inherit" className="step__num" aria-hidden="true">
-                {i + 1}
+            <VStack as="li" key={s.name} className="trail__entry" gap={2}>
+              <Text color="inherit" className="trail__phase">
+                Phase {i + 1}
               </Text>
-              <Heading color="inherit" level={3}>{s.name}</Heading>
-              <Text as="p" color="inherit">{s.line}</Text>
+              <Heading color="inherit" level={3}>
+                {s.name}
+              </Heading>
+              <Text as="p" color="inherit">
+                {s.line}
+              </Text>
             </VStack>
           ))}
         </VStack>
@@ -197,28 +294,42 @@ function Arc() {
 
 function Team() {
   return (
-    <VStack as="section" id="team" className="section" gap={0}>
+    <VStack as="section" id="team" className="section section--tight" gap={0}>
       <Container className="team">
         <VStack className="team__text" gap={5}>
-          <Heading color="inherit" level={2}>Coaches first. Consultants by title.</Heading>
+          <Heading color="inherit" level={2}>
+            Coaches first. Consultants by title.
+          </Heading>
           <Text as="p" type="large" color="inherit" className="lead">
             Small enough to know your organization by name.
           </Text>
-          <HStack as="ul" className="figures" gap={5} wrap="wrap">
-            {figures.map((f, i) => (
-              <VStack as="li" key={f.value} className={`fig fig--${i}`} gap={1}>
-                <Text color="inherit" className="fig__value">{f.value}</Text>
-                <Text color="inherit" className="fig__label">{f.label}</Text>
+          <HStack as="ul" className="readings" gap={0}>
+            {figures.map((f) => (
+              <VStack as="li" key={f.value} className="reading" gap={2}>
+                <Text color="inherit" className="reading__value">
+                  {f.value}
+                </Text>
+                <Text color="inherit" className="reading__label">
+                  {f.label}
+                </Text>
               </VStack>
             ))}
           </HStack>
         </VStack>
         <VStack as="ul" className="people" gap={0}>
-          {team.map((p, i) => (
-            <VStack as="li" key={p.name} className={`person person--${i}`} gap={2}>
-              <Heading color="inherit" level={3}>{p.name}</Heading>
-              <Text color="inherit" className="person__role">{p.role}</Text>
-              <Text as="p" color="inherit">{p.line}</Text>
+          {team.map((p) => (
+            <VStack as="li" key={p.name} className="person" gap={2}>
+              <HStack className="person__top" gap={3} vAlign="center" wrap="wrap">
+                <Heading color="inherit" level={3}>
+                  {p.name}
+                </Heading>
+                <Text color="inherit" className="chip chip--amber">
+                  {p.role}
+                </Text>
+              </HStack>
+              <Text as="p" color="inherit">
+                {p.line}
+              </Text>
             </VStack>
           ))}
         </VStack>
@@ -229,7 +340,7 @@ function Team() {
 
 function Book() {
   return (
-    <VStack as="section" id="contact" className="section section--close" gap={0}>
+    <VStack as="section" id="contact" className="band band--panel" gap={0}>
       <Container className="book">
         <VStack className="book__text" gap={4}>
           <Heading color="inherit" level={2} className="book__head">
@@ -239,10 +350,14 @@ function Book() {
             Start with a factual, zero-pitch meet &amp; greet.
           </Text>
         </VStack>
-        <VStack className="book__card" gap={5}>
-          <Button variant="primary" size="lg" label={`Email ${contact.email}`} href={bookHref} />
-          <Button variant="secondary" size="lg" label={`Call ${contact.phone}`} href={contact.phoneHref} />
-          <Text color="inherit" className="book__place">Based in {contact.place}</Text>
+        <VStack className="book__actions" gap={4}>
+          <HStack gap={3} wrap="wrap">
+            <Button variant="primary" size="lg" label={`Email ${contact.email}`} href={bookHref} />
+            <Button variant="secondary" size="lg" label={`Call ${contact.phone}`} href={contact.phoneHref} />
+          </HStack>
+          <Text color="inherit" className="book__place">
+            Based in {contact.place}
+          </Text>
         </VStack>
       </Container>
     </VStack>
@@ -253,24 +368,28 @@ function Footer() {
   return (
     <VStack as="footer" className="footer" gap={0}>
       <Container className="footer__inner">
-        <Text color="inherit" className="footer__mark" aria-hidden="true">
-          <Squared base="VTC" />
-        </Text>
-        <Text as="p" color="inherit" className="footer__motto">
-          Get less wrong, daily.
-        </Text>
-        <HStack className="footer__links" gap={5} wrap="wrap">
-          {nav.map((item) => (
-            <Link key={item.href} href={item.href} color="inherit">
-              {item.label}
+        <HStack className="footer__top" gap={6} wrap="wrap">
+          <VStack gap={2}>
+            <Text color="inherit" className="footer__mark" aria-hidden="true">
+              <Squared base="VTC" />
+            </Text>
+            <Text as="p" color="inherit" className="footer__motto">
+              Get less wrong, daily.
+            </Text>
+          </VStack>
+          <HStack className="footer__links" gap={6} wrap="wrap">
+            {nav.map((item) => (
+              <Link key={item.href} href={item.href} color="inherit">
+                {item.label}
+              </Link>
+            ))}
+            <Link href={contact.linkedin} color="inherit" isExternalLink>
+              LinkedIn
             </Link>
-          ))}
-          <Link href={contact.linkedin} color="inherit" isExternalLink>
-            LinkedIn
-          </Link>
-          <Link href={contact.instagram} color="inherit" isExternalLink>
-            Instagram
-          </Link>
+            <Link href={contact.instagram} color="inherit" isExternalLink>
+              Instagram
+            </Link>
+          </HStack>
         </HStack>
         <Text as="p" color="inherit" className="footer__legal">
           © 2026 Communication and Collaboration, LLC. Made in RVA.
