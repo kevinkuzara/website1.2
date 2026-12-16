@@ -13,48 +13,22 @@ export const contact = {
 export const bookHref = `mailto:${contact.email}?subject=Meet%20%26%20greet`
 
 export const nav = [
+  { label: 'The illusion', href: '#illusion' },
   { label: 'Capabilities', href: '#capabilities' },
-  { label: 'How we work', href: '#process' },
   { label: 'MLE arc', href: '#arc' },
   { label: 'Team', href: '#team' },
 ]
 
+
+// "Looks like" against "actually is", verbatim in substance from the services page ("The efficiency illusion.").
+export const looksLike = ['A tight sprint board.', 'Fast standups.', 'All-green status reports.']
+export const actuallyIs = ['Heroics standing in for process,', 'one absence away from stalling out.']
+
 export const pillars = [
-  { letter: 'V', name: 'Visibility', tone: 'pink' },
-  { letter: 'T', name: 'Transparency', tone: 'lime' },
-  { letter: 'C²', name: 'Communication and collaboration', tone: 'ink' },
-] as const
-
-// The hero board: VTC²'s own four stages, with work items taken from how they describe each stage.
-// It is an example engagement, not a client: no names of clients, no metrics.
-export const board = [
-  {
-    stage: 'Discovery',
-    cards: [{ id: 'VTC-01', title: 'Map goals and roadblocks', who: 'Chip' }],
-  },
-  {
-    stage: 'Visibility',
-    cards: [
-      { id: 'VTC-02', title: 'Trace how work really flows', who: 'Kevin' },
-      { id: 'VTC-03', title: 'Surface hidden dependencies', who: 'Blake', now: true },
-    ],
-  },
-  {
-    stage: 'Execution',
-    cards: [{ id: 'VTC-04', title: 'Coach the delivery team in the sprint', who: 'Blake' }],
-  },
-  {
-    stage: 'Sustainability',
-    cards: [{ id: 'VTC-05', title: 'Set up feedback loops that outlast us', who: 'Chip' }],
-  },
-]
-
-// "Looks like" against "actually is", from the services page.
-export const looksLike = ['Fast standups', 'All-green status reports', 'A lean org chart']
-export const actuallyIs = [
-  'Heroics standing in for process',
-  'One absence stalls the system',
-  'Fragile, not efficient',
+  { letter: 'V', word: 'Visibility' },
+  { letter: 'T', word: 'Transparency' },
+  { letter: 'C', word: 'Communication' },
+  { letter: 'C', word: 'Collaboration' },
 ]
 
 export const capabilities = [
@@ -64,18 +38,18 @@ export const capabilities = [
   },
   {
     title: 'Team & executive coaching',
-    line: 'Hands-on coaching from contributors to executives.',
+    line: 'Coaching from contributors to executives.',
   },
   {
     title: 'Trainings & workshops',
-    line: 'Scrum, Kanban and Lean, run on your real backlog.',
+    line: 'Scrum, Kanban and Lean, on your real backlog.',
   },
   {
     title: 'Communication change agent',
-    line: 'Closing the gap between what leaders say and teams feel.',
+    line: 'What leaders say, matched to what teams feel.',
   },
   {
-    title: 'Delivery talent placement',
+    title: 'Individual contributor placement',
     line: 'Vetted Scrum Masters, Product Owners and delivery leads.',
   },
   {

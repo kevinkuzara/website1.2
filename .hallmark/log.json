@@ -1,5 +1,33 @@
 [
  {
+  "shape": "custom",
+  "theme": "custom",
+  "axes": "light/high-contrast-serif/chromatic-vermilion",
+  "hero": "headline crossed by a live Hairline figure",
+  "nav": "bar",
+  "footer": "motto over one row",
+  "imagery": "live figure",
+  "photos": [],
+  "entry": "none",
+  "fingerprint": "vtc2-red-pen",
+  "sections": [
+   "hero",
+   "illusion",
+   "name",
+   "run-in",
+   "line",
+   "arc",
+   "team",
+   "close",
+   "footer"
+  ],
+  "signature": "struck-through looks-like lines corrected in place",
+  "waived": [],
+  "prompt": "Brand new style, kick-ass landing page, own unique presentation",
+  "date": "2026-12-16",
+  "mode": "build"
+ },
+ {
   "shape": "stage-then-argument",
   "theme": "console",
   "axes": "dark/grotesk-sans/chromatic-amber",

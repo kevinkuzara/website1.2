@@ -61,4 +61,4 @@ You only do this once.
 
 ## Changing the look
 
-All colours and fonts live in one file: `src/theme/vtcTheme.ts` (an Astryx theme built on Hallmark's "Console" style). Amber marks people and the main button; cool blue marks the tooling. Page layout is in `src/site.css`, and all the words on the page are in `src/content.ts`.
+All colours and fonts live in one file: `src/theme/vtcTheme.ts`. It's an original Astryx theme built around the "editor's red pen" idea: cool grey paper, deep ink, and one vermilion used only where something is corrected or acted on. Page layout is in `src/site.css`, and all the words on the page are in `src/content.ts`. The moving tiles in the hero are the `Settle` figure from `@lucasmarkes/hairline`.

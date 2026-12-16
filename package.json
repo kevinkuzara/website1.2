@@ -13,8 +13,9 @@
     "@astryxdesign/cli": "^0.7.25",
     "@astryxdesign/core": "^0.7.25",
     "@astryxdesign/theme-neutral": "^0.7.25",
-    "@fontsource/atkinson-hyperlegible-mono": "^5.3.1",
-    "@fontsource/host-grotesk": "^5.3.1",
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "@fontsource/gloock": "^5.3.1",
+    "@lucasmarkes/hairline": "^0.5.1",
     "@stylexjs/stylex": "^0.19.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

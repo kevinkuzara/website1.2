@@ -2,53 +2,44 @@ import { defineTheme } from '@astryxdesign/core/theme'
 import { themes } from '../astryx-themes'
 
 /**
- * VTC² theme: Hallmark's "Console" material (graphite, hairline panels,
- * amber for a person, cool blue for an instrument) on top of Astryx neutral.
+ * VTC² theme, custom: "Get less wrong, daily."
+ * Cool proof-grey paper, deep blue-black ink, and one vermilion: the editor's red pen,
+ * used only where something is being corrected or acted on.
  * Every colour on the site comes from here.
  */
-const paper = 'oklch(17% 0.008 250)'
-const paper2 = 'oklch(21% 0.009 250)'
-const paper3 = 'oklch(13.5% 0.007 250)'
-const ink = 'oklch(95% 0.005 250)'
-const ink2 = 'oklch(83% 0.008 250)'
-const muted = 'oklch(71% 0.01 250)'
-const rule = 'oklch(31% 0.01 250)'
-const rule2 = 'oklch(42% 0.012 250)'
-const amber = 'oklch(82% 0.15 80)'
-const amberHover = 'oklch(86% 0.14 82)'
-const amberInk = 'oklch(18% 0.04 75)'
-const amberSoft = 'oklch(29% 0.05 80)'
-const cool = 'oklch(77% 0.12 245)'
-const coolSoft = 'oklch(29% 0.05 245)'
-const ok = 'oklch(76% 0.15 150)'
-const okSoft = 'oklch(24.5% 0.03 150)'
-const bad = 'oklch(70% 0.17 25)'
-const badSoft = 'oklch(24.5% 0.035 25)'
-const panelHover = 'oklch(25% 0.01 250)'
+const paper = 'oklch(95.5% 0.006 250)'
+const paper2 = 'oklch(91.5% 0.009 250)'
+const paper3 = 'oklch(99% 0.003 250)'
+const ink = 'oklch(21% 0.03 262)'
+const ink2 = 'oklch(34% 0.028 262)'
+const muted = 'oklch(47% 0.02 262)'
+const rule = 'oklch(84% 0.012 255)'
+const red = 'oklch(63% 0.205 33)'
+const redDeep = 'oklch(52% 0.2 31)'
+const redDeeper = 'oklch(46% 0.18 30)'
 
 const both = (v: string): [string, string] => [v, v]
 
-export const colorModes = ['dark']
+export const colorModes = ['light']
 
 export const vtcTheme = defineTheme({
-  name: 'vtc-console',
+  name: 'vtc-red-pen',
   extends: themes.neutral,
   typography: {
-    scale: { base: 17, ratio: 1.25 },
-    body: { family: 'Host Grotesk', fallbacks: 'ui-sans-serif, system-ui, sans-serif' },
-    heading: { family: 'Host Grotesk', fallbacks: 'ui-sans-serif, system-ui, sans-serif', weight: '500' },
-    code: { family: 'Atkinson Hyperlegible Mono', fallbacks: 'ui-monospace, monospace' },
+    scale: { base: 18, ratio: 1.25 },
+    body: { family: 'Hanken Grotesk Variable', fallbacks: '"Hanken Grotesk", ui-sans-serif, sans-serif' },
+    heading: { family: 'Gloock', fallbacks: 'ui-serif, Georgia, serif', weight: '400' },
   },
   tokens: {
     '--color-background-body': both(paper),
     '--color-background-surface': both(paper),
-    '--color-background-card': both(paper2),
+    '--color-background-card': both(paper3),
     '--color-background-muted': both(paper2),
     '--color-text-primary': both(ink),
     '--color-text-secondary': both(muted),
-    '--color-text-accent': both(amber),
-    '--color-accent': both(amber),
-    '--color-on-accent': both(amberInk),
+    '--color-text-accent': both(redDeep),
+    '--color-accent': both(redDeep),
+    '--color-on-accent': both(paper3),
     '--color-border': both(rule),
   },
   localTokens: {
@@ -59,45 +50,36 @@ export const vtcTheme = defineTheme({
     '--vtc-ink-2': ink2,
     '--vtc-muted': muted,
     '--vtc-rule': rule,
-    '--vtc-rule-2': rule2,
-    '--vtc-amber': amber,
-    '--vtc-amber-soft': amberSoft,
-    '--vtc-cool': cool,
-    '--vtc-cool-soft': coolSoft,
-    '--vtc-ok': ok,
-    '--vtc-ok-soft': okSoft,
-    '--vtc-bad': bad,
-    '--vtc-bad-soft': badSoft,
+    '--vtc-red': red,
+    '--vtc-red-deep': redDeep,
+    // The Hairline figure draws in the page's own ink and pen
+    '--hairline-plate': paper,
+    '--hairline-edge': ink2,
+    '--hairline-hi': redDeep,
+    '--hairline-mid': 'oklch(70% 0.015 258)',
+    '--hairline-lo': rule,
   },
   components: {
     button: {
       base: {
-        borderRadius: '6px',
-        fontWeight: '500',
-        ':focus-visible': { outline: `2px solid ${amber}`, outlineOffset: '3px' },
+        borderRadius: '2px',
+        fontWeight: '600',
+        ':focus-visible': { outline: `2px solid ${ink}`, outlineOffset: '3px' },
         ':active': { transform: 'translateY(1px)' },
       },
-      'size:md': { height: '44px', paddingInline: '18px' },
-      'size:lg': { height: '48px', paddingInline: '22px', fontSize: '1rem' },
+      'size:md': { height: '44px', paddingInline: '20px' },
+      'size:lg': { height: '52px', paddingInline: '26px', fontSize: '1.0625rem' },
       'variant:primary': {
-        backgroundColor: amber,
-        color: amberInk,
-        boxShadow: 'none',
-        ':hover': { backgroundColor: amberHover },
+        backgroundColor: redDeep,
+        color: paper3,
+        ':hover': { backgroundColor: redDeeper },
       },
       'variant:secondary': {
-        backgroundColor: paper2,
+        backgroundColor: 'transparent',
         color: ink,
-        boxShadow: `inset 0 0 0 1px ${rule2}`,
-        ':hover': { backgroundColor: panelHover },
+        boxShadow: `inset 0 0 0 1.5px ${ink}`,
+        ':hover': { backgroundColor: paper2 },
       },
-    },
-    'segmented-control': {
-      base: { backgroundColor: paper3, boxShadow: `inset 0 0 0 1px ${rule}`, borderRadius: '8px', padding: '3px' },
-    },
-    'segmented-control-item': {
-      base: { borderRadius: '6px', fontWeight: '500', color: muted, minHeight: '44px', paddingInline: '16px' },
-      selected: { backgroundColor: coolSoft, color: ink, boxShadow: `inset 0 0 0 1px ${cool}` },
     },
   },
 })
