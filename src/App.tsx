@@ -143,7 +143,7 @@ function Name() {
             Four words in a name.
           </Heading>
           <Text as="p" type="large" color="inherit" className="lead">
-            Where vision meets value. The C is squared because two of them start with it.
+            Where vision meets value.
           </Text>
         </VStack>
         <VStack as="ul" className="name__letters" gap={0}>
