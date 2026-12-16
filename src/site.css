@@ -3,6 +3,7 @@
  * hero: the headline set huge, crossed by a Hairline "Settle" figure whose crooked tiles the visitor pulls into a tree · nav: bar · footer: the motto over one row · imagery: a live figure, no photographs · signature: struck-through "looks like" lines corrected in place
  * axes: light/high-contrast-serif/chromatic-vermilion · posture: restrained, one full red field · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S5 R3 V4 · weakest: R, no photographs of the team; type and the figure carry it until VTC² supplies them */
+/* Hallmark · waive 39b · each "looks like" line is itself the button the visitor strikes, set at display size · a 52px control would break the line it corrects */
 /* Colours come only from the Astryx theme (src/theme/vtcTheme.ts): the --vtc-* tokens and Astryx's own --color-* tokens. */
 
 :root {
@@ -88,7 +89,36 @@ p { margin: 0; text-wrap: pretty; line-height: 1.55; }
 .proof { font-family: var(--font-family-heading); }
 .proof__label { font-family: var(--font-family-body); font-size: var(--text-sm); font-weight: 600; color: var(--vtc-muted); padding-bottom: var(--space-sm); }
 .proof__label--fix { color: var(--vtc-red-deep); padding-top: var(--space-2xl); }
-.proof__struck .struck, .proof__fix .fix { font-size: var(--text-giant); line-height: 1.08; letter-spacing: -0.02em; }
+.proof__fix .fix { font-size: var(--text-giant); line-height: 1.08; letter-spacing: -0.02em; }
+
+/* The red pen, by hand: each line is a button the visitor strikes */
+.pen-line {
+  position: relative; display: inline-block; width: fit-content; align-self: flex-start; margin: 0; padding: 0; border: 0; background: none; cursor: pointer;
+  font-family: var(--font-family-heading); font-size: var(--text-giant); line-height: 1.08; letter-spacing: -0.02em;
+  color: var(--vtc-ink); text-align: start;
+  transition: color var(--dur-short) var(--ease-out);
+}
+.pen-line:hover .pen-line__ink { transform: scaleX(0.06); }
+.pen-line:focus-visible { outline: 2px solid var(--vtc-red-deep); outline-offset: 6px; }
+.pen-line:active { opacity: 0.85; }
+.pen-line__ink {
+  position: absolute; left: -0.04em; right: -0.04em; top: 0.56em; height: var(--strike);
+  background: var(--vtc-red); transform: scaleX(0); transform-origin: left center;
+  transition: transform 420ms var(--ease-out);
+}
+.pen-line.is-struck { color: var(--vtc-muted); }
+.pen-line.is-struck .pen-line__ink { transform: scaleX(1); }
+.proof__meta { padding-top: var(--space-lg); }
+.proof__count { font-size: var(--text-sm); font-weight: 600; color: var(--vtc-muted); font-variant-numeric: tabular-nums; }
+.text-button {
+  margin: 0; padding: var(--space-xs) 0; border: 0; background: none; cursor: pointer;
+  font: inherit; font-family: var(--font-family-body); font-size: var(--text-sm); font-weight: 600; color: var(--vtc-red-deep);
+  text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 1.5px;
+}
+.text-button:hover { color: var(--vtc-ink); }
+.text-button:active { opacity: 0.8; }
+.proof__truth { opacity: 0.22; transform: translateY(12px); transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out); }
+.proof__truth.is-revealed { opacity: 1; transform: none; }
 
 /* 3. The name */
 .name { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2xl); }
@@ -118,11 +148,21 @@ p { margin: 0; text-wrap: pretty; line-height: 1.55; }
 .arc { border-top: 1px solid var(--vtc-rule); }
 .arc__head { padding-bottom: var(--space-xl); }
 .arc__title { font-size: var(--text-title); max-width: none; }
-.arc__words { flex-wrap: wrap; column-gap: var(--space-2xl); row-gap: 0; align-items: baseline; padding-bottom: var(--space-2xl); }
-.arc__words .struck, .arc__words .fix { font-size: clamp(4rem, 12vw, 12.5rem); line-height: 1; letter-spacing: -0.03em; }
+.arc__words { flex-wrap: wrap; column-gap: var(--space-2xl); row-gap: 0; align-items: baseline; padding-bottom: var(--space-xl); }
+.arc__from, .arc__to { font-family: var(--font-family-heading); font-size: clamp(4rem, 12vw, 12.5rem); line-height: 1; letter-spacing: -0.03em; }
+.arc__from { position: relative; color: var(--vtc-ink); transition: color var(--dur-short) var(--ease-out); }
+.arc__words.is-done .arc__from { color: var(--vtc-muted); }
+.arc__ink {
+  position: absolute; left: -0.02em; right: -0.02em; top: 0.55em; height: var(--strike);
+  background: var(--vtc-red); transform: scaleX(var(--strike-p, 0)); transform-origin: left center;
+}
+.arc__to { opacity: calc(0.12 + 0.88 * var(--p, 0)); }
+.arc__control { max-width: 720px; padding-bottom: var(--space-2xl); }
 .arc__phases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }
-.phase { border-top: 1px solid var(--vtc-ink); padding-top: var(--space-lg); }
-.phase__n { font-size: var(--text-sm); font-weight: 600; color: var(--vtc-red-deep); }
+.phase { border-top: 1px solid var(--vtc-rule); padding-top: var(--space-lg); color: var(--vtc-muted); transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.phase.is-reached { border-top-color: var(--vtc-red); color: var(--vtc-ink); }
+.phase__n { font-size: var(--text-sm); font-weight: 600; }
+.phase.is-reached .phase__n { color: var(--vtc-red-deep); }
 .phase p { max-width: 32ch; }
 
 /* 7. The team */

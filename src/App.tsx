@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import { Settle } from '@lucasmarkes/hairline/react'
+import { Slider } from '@astryxdesign/core/Slider'
 import { Button } from '@astryxdesign/core/Button'
 import { Heading } from '@astryxdesign/core/Heading'
 import { HStack } from '@astryxdesign/core/HStack'
@@ -91,8 +93,11 @@ function Hero() {
   )
 }
 
-/* 2. The efficiency illusion: what it looks like, struck through; what it is, written in */
+/* 2. The efficiency illusion: the visitor strikes each "looks like" line; the truth comes up when all three are corrected */
 function Illusion() {
+  const [struck, setStruck] = useState<boolean[]>(() => looksLike.map(() => false))
+  const done = struck.every(Boolean)
+  const toggle = (i: number) => setStruck((prev) => prev.map((v, j) => (j === i ? !v : v)))
   return (
     <VStack as="section" id="illusion" className="section illusion" gap={0}>
       <Container>
@@ -101,7 +106,7 @@ function Illusion() {
             The efficiency illusion.
           </Heading>
           <Text as="p" type="large" color="inherit" className="lead">
-            What a team looks like from the steering meeting, and what it actually is.
+            What a team looks like from the steering meeting. Take the red pen to each line.
           </Text>
         </VStack>
         <VStack className="proof" gap={0}>
@@ -109,23 +114,45 @@ function Illusion() {
             Looks like
           </Text>
           <VStack as="ul" className="proof__struck" gap={0}>
-            {looksLike.map((line) => (
+            {looksLike.map((line, i) => (
               <VStack as="li" key={line} gap={0}>
-                <Text as="span" color="inherit" className="struck">
-                  {line}
-                </Text>
+                <button
+                  type="button"
+                  className={`pen-line${struck[i] ? ' is-struck' : ''}`}
+                  aria-pressed={struck[i]}
+                  onClick={() => toggle(i)}
+                >
+                  <span className="pen-line__text">{line}</span>
+                  <span className="pen-line__ink" aria-hidden="true" />
+                </button>
               </VStack>
             ))}
           </VStack>
-          <Text color="inherit" className="proof__label proof__label--fix">
-            Actually is
-          </Text>
-          <VStack className="proof__fix" gap={0}>
-            {actuallyIs.map((line) => (
-              <Text key={line} color="inherit" className="fix">
-                {line}
-              </Text>
-            ))}
+          <HStack className="proof__meta" gap={4} vAlign="center" wrap="wrap">
+            <Text color="inherit" className="proof__count" aria-live="polite">
+              {done ? 'All three corrected.' : `${struck.filter(Boolean).length} of ${looksLike.length} corrected`}
+            </Text>
+            {!done && (
+              <button
+                type="button"
+                className="text-button"
+                onClick={() => setStruck(looksLike.map(() => true))}
+              >
+                Correct them all
+              </button>
+            )}
+          </HStack>
+          <VStack className={`proof__truth${done ? ' is-revealed' : ''}`} gap={0}>
+            <Text color="inherit" className="proof__label proof__label--fix">
+              Actually is
+            </Text>
+            <VStack className="proof__fix" gap={0}>
+              {actuallyIs.map((line) => (
+                <Text key={line} color="inherit" className="fix">
+                  {line}
+                </Text>
+              ))}
+            </VStack>
           </VStack>
         </VStack>
       </Container>
@@ -223,8 +250,11 @@ function Process() {
   )
 }
 
-/* 6. The Manager to Leader arc: one correction, three phases */
+/* 6. The Manager to Leader arc: the visitor drags a manager through three phases into a leader */
 function Arc() {
+  const [progress, setProgress] = useState(0)
+  const p = progress / 100
+  const reached = (i: number) => progress >= Math.round(((i + 1) * 100) / arc.length)
   return (
     <VStack as="section" id="arc" className="section arc" gap={0}>
       <Container>
@@ -233,20 +263,40 @@ function Arc() {
             The Manager to Leader arc.
           </Heading>
           <Text as="p" type="large" color="inherit" className="lead">
-            Our flagship. Not a shortcut course that ends in burnout.
+            Our flagship. Not a shortcut course that ends in burnout. Drag it through the three phases.
           </Text>
         </VStack>
-        <HStack className="arc__words" gap={0} aria-hidden="true">
-          <Text as="span" color="inherit" className="struck arc__from">
+        <HStack
+          className={`arc__words${progress === 100 ? ' is-done' : ''}`}
+          gap={0}
+          aria-hidden="true"
+          style={{ '--p': p, '--strike-p': Math.min(1, p * 1.5) } as React.CSSProperties}
+        >
+          <Text as="span" color="inherit" className="arc__from">
             Manager
+            <span className="arc__ink" />
           </Text>
           <Text color="inherit" className="fix arc__to">
             Leader
           </Text>
         </HStack>
+        <VStack className="arc__control" gap={0}>
+          <Slider
+            label="Coach a manager into a leader"
+            isLabelHidden
+            value={progress}
+            onChange={(v: number) => setProgress(v)}
+            min={0}
+            max={100}
+            step={1}
+            valueDisplay="none"
+            formatValue={(v: number) => (v >= 100 ? 'Leader' : `Phase ${Math.min(arc.length, Math.floor(v / (100 / arc.length)) + 1)}`)}
+            marks={arc.map((_, i) => ({ value: Math.round(((i + 1) * 100) / arc.length) }))}
+          />
+        </VStack>
         <VStack as="ol" className="arc__phases" gap={0}>
           {arc.map((s, i) => (
-            <VStack as="li" key={s.name} className="phase" gap={2}>
+            <VStack as="li" key={s.name} className={`phase${reached(i) ? ' is-reached' : ''}`} gap={2}>
               <Text color="inherit" className="phase__n">
                 Phase {i + 1}
               </Text>
